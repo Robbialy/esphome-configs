@@ -1,0 +1,37 @@
+esphome:
+  name: d1-temp
+  name_add_mac_suffix: true
+  project:
+    name: "Robbialy.d1-temp"
+    version: "1.0.0"
+
+esp8266:
+  board: d1_mini
+
+logger:
+
+dashboard_import:
+  package_import_url: github://Robbialy/esphome-configs/d1-temp.yaml@main
+  import_full_config: false
+
+wifi:
+  ap:
+    ssid: "D1-Temp Setup"
+    password: "87654321"
+
+captive_portal:
+
+api:
+
+one_wire:
+  - platform: gpio
+    pin: GPIO4              # D2
+
+sensor:
+  - platform: dallas_temp
+    name: "Temperatura"
+    update_interval: 30s
+    filters:
+      - sliding_window_moving_average:
+          window_size: 3
+          send_every: 1
